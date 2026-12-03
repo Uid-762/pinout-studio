@@ -1,0 +1,20 @@
+{
+  "title": "Battery Monitor",
+  "subtitle": "JST-SH 4-pin / I²C / 3.3 V",
+  "revision": "B",
+  "notes": "Pin 1 is ground. Check the cable orientation before plugging into a host board.",
+  "theme": "paper",
+  "size": "a4",
+  "layout": "single",
+  "splitMode": "half",
+  "rightOrder": "top-down",
+  "showGrid": true,
+  "showLegend": true,
+  "pins": [
+    { "number": "1", "label": "GND", "type": "ground", "note": "Ground" },
+    { "number": "2", "label": "3V3", "type": "power", "note": "3.3 V supply" },
+    { "number": "3", "label": "SDA", "type": "i2c", "note": "I²C data" },
+    { "number": "4", "label": "SCL", "type": "i2c", "note": "I²C clock" }
+  ]
+}
+

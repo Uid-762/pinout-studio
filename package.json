@@ -1,0 +1,12 @@
+{
+  "name": "pinout-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Printable pinout cards in the browser.",
+  "scripts": {
+    "test": "node --test tests",
+    "serve": "python -m http.server 8080"
+  },
+  "license": "MIT"
+}
+

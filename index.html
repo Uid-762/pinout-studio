@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design printable, datasheet-ready pinout cards in your browser. Export SVG, PNG, or JSON. No install, no account.">
+  <meta name="theme-color" content="#f2eee3">
+  <title>Pinout Studio — printable pinout cards, not screenshots</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="Pinout Studio home">
+      <span class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="brand-type">
+        <strong>PINOUT <i>STUDIO</i></strong>
+        <small>FIELD CARDS FOR HARDWARE PEOPLE</small>
+      </span>
+    </a>
+    <div class="header-note">NO INSTALL · NO ACCOUNT · SVG / PNG / JSON</div>
+    <nav class="header-nav" aria-label="Main">
+      <button class="nav-link" id="aboutButton" type="button">About</button>
+      <a class="nav-link" href="https://github.com/Uid-762/pinout-studio">GitHub ↗</a>
+      <button class="button button-dark button-small" id="shareButton" type="button">Share card</button>
+    </nav>
+  </header>
+
+  <main class="studio">
+    <aside class="editor-panel" aria-label="Pinout card editor">
+      <div class="editor-scroll">
+        <section class="editor-section rise" style="--delay:.02s">
+          <div class="section-head">
+            <span class="section-index">01</span>
+            <h2>Start from a preset</h2>
+            <span class="section-meta">4 cards</span>
+          </div>
+          <div class="preset-grid" id="presetGrid"></div>
+        </section>
+
+        <section class="editor-section rise" style="--delay:.08s">
+          <div class="section-head">
+            <span class="section-index">02</span>
+            <h2>Card identity</h2>
+          </div>
+          <label class="field">
+            <span>Title</span>
+            <input id="titleInput" type="text" maxlength="90" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field">
+            <span>Subtitle</span>
+            <input id="subtitleInput" type="text" maxlength="130" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="field-grid">
+            <label class="field field-compact">
+              <span>Revision</span>
+              <input id="revisionInput" type="text" maxlength="12" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="field field-compact">
+              <span>Theme</span>
+              <select id="themeSelect">
+                <option value="paper">Paper / Riso</option>
+                <option value="blueprint">Blueprint</option>
+                <option value="terminal">Terminal</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-grid">
+            <label class="field field-compact">
+              <span>Paper size</span>
+              <select id="sizeSelect">
+                <option value="a4">A4 landscape</option>
+                <option value="a5">A5 landscape</option>
+                <option value="a3">A3 landscape</option>
+              </select>
+            </label>
+            <label class="field field-compact">
+              <span>Layout</span>
+              <select id="layoutSelect">
+                <option value="auto">Auto</option>
+                <option value="dual">Dual column</option>
+                <option value="single">Single column</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-grid">
+            <label class="field field-compact">
+              <span>Pin split</span>
+              <select id="splitSelect">
+                <option value="half">First / second half</option>
+                <option value="odd-even">Odd / even</option>
+              </select>
+            </label>
+            <label class="field field-compact">
+              <span>Right column</span>
+              <select id="rightOrderSelect">
+                <option value="bottom-up">Bottom → up</option>
+                <option value="top-down">Top → down</option>
+              </select>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <label class="check">
+              <input id="gridToggle" type="checkbox">
+              <span>Blueprint grid</span>
+            </label>
+            <label class="check">
+              <input id="legendToggle" type="checkbox">
+              <span>Type index</span>
+            </label>
+          </div>
+          <label class="field">
+            <span>Footer note</span>
+            <textarea id="notesInput" rows="3" maxlength="220"></textarea>
+          </label>
+        </section>
+
+        <section class="editor-section pins-section rise" style="--delay:.14s">
+          <div class="section-head">
+            <span class="section-index">03</span>
+            <h2>Pins <em id="pinCountLabel">0</em></h2>
+            <button class="text-button" id="addPinButton" type="button">+ Add pin</button>
+          </div>
+          <p class="section-help">Number, signal name, function family, short note. All fields export with the card.</p>
+          <div class="pin-editor" id="pinEditor"></div>
+        </section>
+
+        <section class="editor-section rise" style="--delay:.2s">
+          <div class="section-head">
+            <span class="section-index">04</span>
+            <h2>Take it with you</h2>
+          </div>
+          <div class="export-grid">
+            <button class="button button-primary" id="downloadSvgButton" type="button">Download SVG</button>
+            <button class="button" id="downloadPngButton" type="button">PNG · 2×</button>
+            <button class="button" id="downloadJsonButton" type="button">Save JSON</button>
+            <button class="button" id="importJsonButton" type="button">Import JSON</button>
+            <button class="button" id="printButton" type="button">Print</button>
+            <button class="button" id="resetButton" type="button">Reset</button>
+          </div>
+          <input type="file" id="fileInput" accept=".json,application/json" hidden>
+          <p class="section-help export-note">SVG is the source of truth. PNG is rasterized at 2× for slides and chat. Print uses the browser's PDF engine.</p>
+        </section>
+
+        <footer class="editor-footer">
+          <span>PINOUT STUDIO / 0.1</span>
+          <span>MIT · <a href="https://github.com/Uid-762/pinout-studio">SOURCE</a></span>
+        </footer>
+      </div>
+    </aside>
+
+    <section class="preview-panel" aria-label="Live pinout card preview">
+      <div class="preview-toolbar">
+        <div class="preview-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <strong>LIVE SVG</strong>
+          <span id="statusText">Ready</span>
+        </div>
+        <div class="zoom-control" aria-label="Preview zoom">
+          <button id="zoomOutButton" type="button" aria-label="Zoom out">−</button>
+          <span id="zoomValue">100%</span>
+          <button id="zoomInButton" type="button" aria-label="Zoom in">+</button>
+          <button id="fitButton" type="button">Fit</button>
+        </div>
+      </div>
+
+      <div class="preview-scroller" id="previewScroller">
+        <div class="preview-stage" id="previewStage"></div>
+      </div>
+
+      <div class="preview-footer">
+        <span id="dimensionsLabel">A4 landscape / 1754 × 1240</span>
+        <span class="footer-spacer"></span>
+        <span class="warning-pill" id="warningPill" hidden></span>
+        <span class="footer-motto">Pin 1 is your responsibility.</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="about-dialog" id="aboutDialog">
+    <button class="dialog-close" id="closeAboutButton" type="button" aria-label="Close">×</button>
+    <p class="kicker">WHY THIS EXISTS</p>
+    <h2>Pinout cards should not be screenshots.</h2>
+    <p>Datasheet crops go stale. Whiteboard photos are unreadable. A good pinout card is a small, versioned artifact: the connector, the signal names, the traps, and the revision.</p>
+    <p><strong>Pinout Studio</strong> turns a tiny JSON description into a print-ready SVG card. Everything runs in this tab. No upload, no account, no telemetry.</p>
+    <div class="dialog-notes">
+      <span>01</span><p>Pick a preset or start from your own connector.</p>
+      <span>02</span><p>Edit pins. The SVG updates live.</p>
+      <span>03</span><p>Export SVG/PNG or copy a share link.</p>
+    </div>
+    <p class="fineprint">Always verify against the exact board revision and datasheet. A beautiful card can still be wrong.</p>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Pinout Studio needs JavaScript to render the live SVG. The exported examples in <code>examples/</code> still work without it.</div>
+  </noscript>
+
+  <script src="src/presets.js"></script>
+  <script src="src/core.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
+
