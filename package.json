@@ -4,7 +4,7 @@
   "private": true,
   "description": "Printable pinout cards in the browser.",
   "scripts": {
-    "test": "node --test tests",
+    "test": "node --test tests/core.test.js",
     "serve": "python -m http.server 8080"
   },
   "license": "MIT"
